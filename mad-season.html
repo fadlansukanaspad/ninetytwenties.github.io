@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mad Season — Artist Catalogue — 9020s</title>
+  <meta name="description" content="A Seattle supergroup that paired members of Alice in Chains, Pearl Jam and Screaming Trees. They released a single studio album, a dark, bluesy and surpris">
+  <script>document.documentElement.className += ' js';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Antonio:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="9020s home">9020s</a>
+      <button type="button" class="burger" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">&#8801;</button>
+      <nav aria-label="Main">
+        <ul class="nav-list" id="primary-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="retrospect.html">Retrospect</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="catalogues.html" aria-current="page">Catalogues</a></li>
+        <li><a href="suggest.html">Suggest!</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-container">
+    <a href="catalogues.html" class="back-link"><span aria-hidden="true">&larr;</span> Back to all catalogues</a>
+
+    <section class="artist-banner" aria-labelledby="artist-name">
+      <div class="artist-banner-grid">
+        <figure class="artist-photo artist-photo--contain"><img src="assets/albums/Above.jpg" alt="Above album cover"></figure>
+        <div>
+          <div class="review-top"><span class="category-badge">Artist Profile</span><span class="rating-score">Active: 1994–1999</span></div>
+          <h1 id="artist-name">Mad Season</h1>
+          <p class="artist-meta">Origin: Seattle, Washington • Members: Layne Staley, Mike McCready, Barrett Martin, John Baker Saunders • Label: Columbia</p>
+          <p>A Seattle supergroup that paired members of Alice in Chains, Pearl Jam and Screaming Trees. They released a single studio album, a dark, bluesy and surprisingly gentle record that remains a cult favourite of the scene.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=rock"><span aria-hidden="true">#</span>rock<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=blues"><span aria-hidden="true">#</span>blues<span class="visually-hidden"> tag</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tag-filter-bar" aria-label="Filter releases by tag">
+      <span class="filter-label" id="filter-label">Filter discography by tag:</span>
+      <div class="tag-list" role="group" aria-labelledby="filter-label"><button type="button" class="tag-btn" data-filter="all" aria-pressed="true">All releases</button><button type="button" class="tag-btn" data-filter="grunge" aria-pressed="false">Grunge</button><button type="button" class="tag-btn" data-filter="blues" aria-pressed="false">Blues</button><button type="button" class="tag-btn" data-filter="rock" aria-pressed="false">Rock</button></div>
+    </section>
+    <p id="filter-status" class="search-status" role="status" aria-live="polite"></p>
+
+    <section class="content-section" aria-labelledby="disco-h" data-discography>
+      <div class="section-header">
+        <h2 id="disco-h">Discography</h2>
+        <p>1 essential release, grouped by era</p>
+      </div>
+        <div class="subgroup">
+          <h3 class="subgroup-title">The 90s</h3>
+          <div class="album-grid">
+          <article class="post-card album-card" data-tags="grunge,blues,rock">
+            <figure class="album-cover"><img src="assets/albums/Above.jpg" alt="Above cover art" loading="lazy"></figure>
+            <div class="review-top"><span class="category-badge">LP • 1995</span><span class="rating-score">8.8 / 10</span></div>
+            <h4 class="card-title"><a href="review-above-1995.html">Above</a></h4>
+            <p class="artist-card-meta">Columbia</p>
+            <p class="excerpt">The band&#x27;s only studio album, a moody blend of blues, grunge and jazz.</p>
+            <p class="key-tracks"><strong>Key tracks:</strong> “River of Deceit”, “I Don&#x27;t Know Anything”, “Wake Up”</p>
+            <p class="album-link"><a href="review-above-1995.html">Read our review<span class="visually-hidden"> of Above</span></a></p>
+            
+            <div class="card-tags"><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=blues"><span aria-hidden="true">#</span>blues<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=rock"><span aria-hidden="true">#</span>rock<span class="visually-hidden"> tag</span></a></div>
+          </article>
+          </div>
+        </div>
+    </section>
+    <section class="content-section" aria-labelledby="rel-h">
+      <div class="section-header">
+        <h2 id="rel-h">Related articles</h2>
+        <p>Features, news and reviews mentioning Mad Season</p>
+      </div>
+      <div class="card-grid">
+        <article class="post-card" data-tags="grunge,blues,rock,mad season">
+          <div class="card-thumb card-thumb--album"><img src="assets/albums/Above.jpg" alt="" loading="lazy"></div>
+          <div class="review-top"><span class="category-badge">Album Review</span><span class="rating-score">8.8 / 10</span></div>
+          <h3 class="card-title"><a href="review-above-1995.html">Mad Season — Above (1995)</a></h3>
+          <p class="excerpt">The Seattle supergroup's only album is a late-night, blues-tinged grunge record.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=blues"><span aria-hidden="true">#</span>blues<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=rock"><span aria-hidden="true">#</span>rock<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=mad%20season"><span aria-hidden="true">#</span>mad season<span class="visually-hidden"> tag</span></a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>9020s — 90s music &amp; culture.</p>
+      <ul>
+        <li><a href="suggest.html">Suggest a topic</a></li>
+        <li><a href="#main">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

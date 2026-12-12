@@ -2,130 +2,261 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home — 9020s</title>
+  <meta name="description" content="9020s: 90s music and culture. Retrospect articles, news, album reviews and artist catalogues.">
+  <script>document.documentElement.className += ' js';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Antonio:wght@400;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <title>9020s — Home</title>
 </head>
-
 <body>
-  <nav class="navbar" id="mynav">
-    <ul>
-      <li class="active"><a href="index.html">Home</a></li>
-      <li><a href="news.html">News</a></li>
-      <li><a href="retrospect.html">Retrospect</a></li>
-      <li><a href="reviews.html">Reviews</a></li>
-      <li><a href="catalogues.html">Catalogues</a></li>
-      <li><a href="suggest.html">Suggest!</a></li>
-    </ul>
-  </nav>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="burger" onclick="myFunction()">
-    <li>≡</li>
-  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="9020s home">9020s</a>
+      <button type="button" class="burger" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">&#8801;</button>
+      <nav aria-label="Main">
+        <ul class="nav-list" id="primary-nav">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="retrospect.html">Retrospect</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="catalogues.html">Catalogues</a></li>
+        <li><a href="suggest.html">Suggest!</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  <main class="site-container">
+  <main id="main" class="site-container">
+    <div class="home-hero">
+      <h1>9020s</h1>
+      <p>90s music and culture: lore, news, reviews and the catalogues behind the bands.</p>
+    </div>
+    <section class="search-filter-bar" aria-label="Search by keyword or tag">
+      <label for="keyword-search" class="filter-label">Search:</label>
+      <input type="search" id="keyword-search" class="search-input" autocomplete="off"
+             placeholder="Artists, genres or tags (e.g. industrial, nirvana)">
+      <button type="button" id="clear-search" class="clear-btn">Clear</button>
+    </section>
+    <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
 
-<!-- Keyword Search Bar -->
-<section class="search-filter-bar" aria-label="Search by keyword or tag">
-  <label for="keyword-search" class="filter-label">Search:</label>
-  <input
-    type="search"
-    id="keyword-search"
-    class="search-input"
-    placeholder="Search artists, genres, or keywords (e.g. industrial, nirvana, 1994)..."
-    autocomplete="off"
-  >
-  <button type="button" id="clear-search" class="clear-btn">Clear</button>
-</section>
-<p id="no-results-msg" class="no-results" style="display: none;">No matching articles or artists found.</p>
-
-
-    <section id="retrospect" class="content-section">
+    <section id="retrospect" class="content-section" aria-labelledby="retrospect-h" data-searchable>
       <div class="section-header">
-        <h1>RETROSPECT</h1>
+        <h2 id="retrospect-h">Retrospect</h2>
         <p>90s lore, underground history, and cultural trivia</p>
       </div>
       <div class="card-grid">
-        <article class="post-card" data-tags="industrial,nine inch nails,ministry,skinny puppy,lore">
+        <article class="post-card" data-tags="nine inch nails,industrial,soundtrack,trent reznor,lore">
+          <div class="card-thumb"><img src="assets/covers/NIN%202025.jpeg" alt="" loading="lazy"></div>
           <span class="category-badge">Retrospect</span>
-          <h2><a href="article1.html">How Tape Loops &amp; Rust Defined 90s Industrial</a></h2>
-          <p class="excerpt">Tracing the gritty production techniques from Wax Trax! to Nothing Records.</p>
-          <div class="card-tags">
-            <span class="tag">#industrial</span>
-            <span class="tag">#nine inch nails</span>
-            <span class="tag">#ministry</span>
-            <span class="tag">#skinny puppy</span>
-          </div>
+          <h3 class="card-title"><a href="retro-trent-reznor-soundtracks.html">From Industrial Noise to the Silver Screen: Trent Reznor's Road to Soundtracks</a></h3>
+          <p class="excerpt">The breadcrumbs that led from Nine Inch Nails to a Fincher collaboration and an Oscar.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=nine%20inch%20nails"><span aria-hidden="true">#</span>nine inch nails<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=industrial"><span aria-hidden="true">#</span>industrial<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=soundtrack"><span aria-hidden="true">#</span>soundtrack<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=trent%20reznor"><span aria-hidden="true">#</span>trent reznor<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=lore"><span aria-hidden="true">#</span>lore<span class="visually-hidden"> tag</span></a></div>
         </article>
-
+        <article class="post-card" data-tags="nirvana,grunge,alternative,kurt cobain">
+          <div class="card-thumb"><img src="assets/covers/Kurt%20in%20Bed.webp" alt="" loading="lazy"></div>
+          <span class="category-badge">Retrospect</span>
+          <h3 class="card-title"><a href="retro-songs-about-kurt-cobain.html">We'll Sing About Him Forever: Kurt Cobain in Song</a></h3>
+          <p class="excerpt">From the candlelit Unplugged set to R.E.M.'s “Let Me In,” how the music kept talking after April 1994.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=nirvana"><span aria-hidden="true">#</span>nirvana<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=alternative"><span aria-hidden="true">#</span>alternative<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=kurt%20cobain"><span aria-hidden="true">#</span>kurt cobain<span class="visually-hidden"> tag</span></a></div>
+        </article>
         <article class="post-card" data-tags="industrial,nine inch nails,ministry,skinny puppy,lore">
-          <div>
-            <div class="card-thumb">
-            <img src="images/thumb-industrial.jpg" alt="Analog tape reels and studio gear">
-            </div>
-            <span class="category-badge">Retrospect</span>
-            
-            <h2><a href="article1.html">How Tape Loops &amp; Rust Defined 90s Industrial</a></h2>
-            <p class="excerpt">Tracing the gritty production techniques from Wax Trax! to Nothing Records.</p>
-              <div class="card-tags">
-              <span class="tag">#industrial</span>
-              <span class="tag">#nine inch nails</span>
-              <span class="tag">#ministry</span>
-              <span class="tag">#skinny puppy</span>
-              </div>
-          </div>
-        <a href="article1.html" class="read-btn">Read Article &rarr;</a>
+          <div class="card-thumb"><img src="assets/covers/NIN%202025.jpeg" alt="" loading="lazy"></div>
+          <span class="category-badge">Retrospect</span>
+          <h3 class="card-title"><a href="retro-tape-loops-industrial.html">How Tape Loops &amp; Rust Defined 90s Industrial</a></h3>
+          <p class="excerpt">Tracing the gritty production techniques from Wax Trax! to Nothing Records.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=industrial"><span aria-hidden="true">#</span>industrial<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=nine%20inch%20nails"><span aria-hidden="true">#</span>nine inch nails<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=ministry"><span aria-hidden="true">#</span>ministry<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=skinny%20puppy"><span aria-hidden="true">#</span>skinny puppy<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=lore"><span aria-hidden="true">#</span>lore<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="shoegaze,my bloody valentine,creation records,lore">
+          <div class="card-thumb card-thumb--text" aria-hidden="true">Loveless</div>
+          <span class="category-badge">Retrospect</span>
+          <h3 class="card-title"><a href="retro-loveless-creation-records.html">The Pedalboards That Bankrupted Creation Records</a></h3>
+          <p class="excerpt">Inside the studio obsession, glide guitar and mythology behind My Bloody Valentine's Loveless.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=shoegaze"><span aria-hidden="true">#</span>shoegaze<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=my%20bloody%20valentine"><span aria-hidden="true">#</span>my bloody valentine<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=creation%20records"><span aria-hidden="true">#</span>creation records<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=lore"><span aria-hidden="true">#</span>lore<span class="visually-hidden"> tag</span></a></div>
         </article>
       </div>
+      <a class="section-link" href="retrospect.html">All retrospect articles <span aria-hidden="true">&rarr;</span></a>
     </section>
-
-    <section id="news" class="content-section">
+    <section id="news" class="content-section" aria-labelledby="news-h" data-searchable>
       <div class="section-header">
-        <h1>NEWS</h1>
+        <h2 id="news-h">News</h2>
         <p>Reissues, anniversaries, and modern updates from 90s icons</p>
       </div>
       <div class="card-grid">
-        <article class="post-card" data-tags="grunge,nirvana,reissue">
+        <article class="post-card" data-tags="pearl jam,grunge,tour,matt cameron">
+          <div class="card-thumb"><img src="assets/covers/Pearl%20Jam.jpeg" alt="" loading="lazy"></div>
           <span class="category-badge">News</span>
-          <h2><a href="news-soundgarden-final-album.html">Surviving Members of Soundgarden Eye 2027 Release of Final Recordings with Cornell</a></h2>
-          <p class="excerpt">Includes previously unreleased live soundboard recordings from the 1993 tour.</p>
-          <div class="card-tags">
-            <span class="tag">#grunge</span>
-            <span class="tag">#nirvana</span>
-            <span class="tag">#reissue</span>
-          </div>
+          <h3 class="card-title"><a href="news-pearl-jam-ohana-return.html">Pearl Jam Return to the Stage With a New Drummer at Ohana Festival</a></h3>
+          <p class="excerpt">Abe Laboriel Jr. made his debut behind the kit in the band's first show since Matt Cameron's 2025 exit.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=pearl%20jam"><span aria-hidden="true">#</span>pearl jam<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=tour"><span aria-hidden="true">#</span>tour<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=matt%20cameron"><span aria-hidden="true">#</span>matt cameron<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="soundgarden,chris cornell,grunge,new music">
+          <div class="card-thumb"><img src="assets/covers/Soundgarden%202012.jpeg" alt="" loading="lazy"></div>
+          <span class="category-badge">News</span>
+          <h3 class="card-title"><a href="news-soundgarden-final-album.html">Soundgarden's Final Album With Chris Cornell Is Being Mixed</a></h3>
+          <p class="excerpt">Drummer Matt Cameron says the eight-song LP, built around Cornell's final vocals, is in the mixing stage.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=soundgarden"><span aria-hidden="true">#</span>soundgarden<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=chris%20cornell"><span aria-hidden="true">#</span>chris cornell<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=new%20music"><span aria-hidden="true">#</span>new music<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="nirvana,grunge,reissue,in utero">
+          <div class="card-thumb"><img src="assets/covers/Kurt%20Unplugged.jpeg" alt="" loading="lazy"></div>
+          <span class="category-badge">News</span>
+          <h3 class="card-title"><a href="news-nirvana-in-utero-30th.html">In Utero Turns 30: Nirvana's Super Deluxe Reissue Opens the Vault</a></h3>
+          <p class="excerpt">Over 50 unreleased live tracks, two full concerts and a fresh remaster of the 1993 album arrived in October 2023.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=nirvana"><span aria-hidden="true">#</span>nirvana<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=reissue"><span aria-hidden="true">#</span>reissue<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=in%20utero"><span aria-hidden="true">#</span>in utero<span class="visually-hidden"> tag</span></a></div>
         </article>
       </div>
+      <a class="section-link" href="news.html">All news <span aria-hidden="true">&rarr;</span></a>
     </section>
-
-    <section id="reviews" class="content-section">
+    <section id="reviews" class="content-section" aria-labelledby="reviews-h" data-searchable>
       <div class="section-header">
-        <h1>REVIEWS</h1>
+        <h2 id="reviews-h">Reviews</h2>
         <p>Retrospective ratings on essential 90s albums and singles</p>
       </div>
       <div class="card-grid">
-        <article class="post-card" data-tags="industrial, nine inch nails, rock">
-          <div class="review-top">
-            <span class="category-badge">Album Review</span>
-            <span class="rating-score">9.2 / 10</span>
-          </div>
-          <h2><a href="review-the-downward-spiral-1994.html">Nine Inch Nails — The Downward Spiral (1994)</a></h2>
-            <div class="album-cover">
-            <img src="/assets/albums/The Downward Spiral.jpg">
-            </div>
+        <article class="post-card" data-tags="rock,grunge,soundgarden">
+          <div class="card-thumb card-thumb--album"><img src="assets/albums/Superunknown.jpg" alt="" loading="lazy"></div>
+          <div class="review-top"><span class="category-badge">Album Review</span><span class="rating-score">9.2 / 10</span></div>
+          <h3 class="card-title"><a href="review-superunknown-1994.html">Soundgarden — Superunknown (1994)</a></h3>
+          <p class="excerpt">Odd time signatures meet psychedelic heaviness at the peak of the Seattle explosion.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=rock"><span aria-hidden="true">#</span>rock<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=soundgarden"><span aria-hidden="true">#</span>soundgarden<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="industrial,nine inch nails,rock">
+          <div class="card-thumb card-thumb--album"><img src="assets/albums/The%20Downward%20Spiral.jpg" alt="" loading="lazy"></div>
+          <div class="review-top"><span class="category-badge">Album Review</span><span class="rating-score">9.2 / 10</span></div>
+          <h3 class="card-title"><a href="review-the-downward-spiral-1994.html">Nine Inch Nails — The Downward Spiral (1994)</a></h3>
           <p class="excerpt">Claustrophobic sound design and relentless dynamics turn industrial noise into mainstream art.</p>
-          <div class="card-tags">
-            <span class="tag">#industrial</span>
-            <span class="tag">#nine inch nails</span>
-            <span class="tag">#rock</span>
-          </div>
+          <div class="card-tags"><a class="tag" href="index.html?tag=industrial"><span aria-hidden="true">#</span>industrial<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=nine%20inch%20nails"><span aria-hidden="true">#</span>nine inch nails<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=rock"><span aria-hidden="true">#</span>rock<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="rock,alternative,grunge,pearl jam">
+          <div class="card-thumb card-thumb--album"><img src="assets/albums/Yield.png" alt="" loading="lazy"></div>
+          <div class="review-top"><span class="category-badge">Album Review</span><span class="rating-score">8.4 / 10</span></div>
+          <h3 class="card-title"><a href="review-yield-1998.html">Pearl Jam — Yield (1998)</a></h3>
+          <p class="excerpt">A looser, warmer Pearl Jam find their footing after the band's most turbulent stretch.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=rock"><span aria-hidden="true">#</span>rock<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=alternative"><span aria-hidden="true">#</span>alternative<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=pearl%20jam"><span aria-hidden="true">#</span>pearl jam<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="grunge,blues,rock,mad season">
+          <div class="card-thumb card-thumb--album"><img src="assets/albums/Above.jpg" alt="" loading="lazy"></div>
+          <div class="review-top"><span class="category-badge">Album Review</span><span class="rating-score">8.8 / 10</span></div>
+          <h3 class="card-title"><a href="review-above-1995.html">Mad Season — Above (1995)</a></h3>
+          <p class="excerpt">The Seattle supergroup's only album is a late-night, blues-tinged grunge record.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=blues"><span aria-hidden="true">#</span>blues<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=rock"><span aria-hidden="true">#</span>rock<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=mad%20season"><span aria-hidden="true">#</span>mad season<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="alternative,piano,singer-songwriter,fiona apple">
+          <div class="card-thumb card-thumb--album"><img src="assets/albums/When%20The%20Pawn.jpg" alt="" loading="lazy"></div>
+          <div class="review-top"><span class="category-badge">Album Review</span><span class="rating-score">9.0 / 10</span></div>
+          <h3 class="card-title"><a href="review-when-the-pawn-1999.html">Fiona Apple — When the Pawn… (1999)</a></h3>
+          <p class="excerpt">A richer, jazzier second album that rewards patient listening.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=alternative"><span aria-hidden="true">#</span>alternative<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=piano"><span aria-hidden="true">#</span>piano<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=singer-songwriter"><span aria-hidden="true">#</span>singer-songwriter<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=fiona%20apple"><span aria-hidden="true">#</span>fiona apple<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="industrial,alternative,ambient,nine inch nails">
+          <div class="card-thumb card-thumb--album"><img src="assets/albums/The%20Fragile.jpg" alt="" loading="lazy"></div>
+          <div class="review-top"><span class="category-badge">Album Review</span><span class="rating-score">9.3 / 10</span></div>
+          <h3 class="card-title"><a href="review-the-fragile-1999.html">Nine Inch Nails — The Fragile (1999)</a></h3>
+          <p class="excerpt">A sprawling two-disc suite of piano, ambience and walls of fuzz.</p>
+          <div class="card-tags"><a class="tag" href="index.html?tag=industrial"><span aria-hidden="true">#</span>industrial<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=alternative"><span aria-hidden="true">#</span>alternative<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=ambient"><span aria-hidden="true">#</span>ambient<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=nine%20inch%20nails"><span aria-hidden="true">#</span>nine inch nails<span class="visually-hidden"> tag</span></a></div>
         </article>
       </div>
+      <a class="section-link" href="reviews.html">All reviews <span aria-hidden="true">&rarr;</span></a>
+    </section>
+    <section id="catalogues" class="content-section" aria-labelledby="catalogues-h" data-searchable>
+      <div class="section-header">
+        <h2 id="catalogues-h">Catalogues</h2>
+        <p>Artist profiles, discographies, and genre tags</p>
+      </div>
+      <div class="card-grid">
+        <article class="post-card" data-tags="industrial,rock,alternative,electronic,nine inch nails">
+          <div class="card-thumb"><img src="assets/covers/NIN%202025.jpeg" alt="" loading="lazy"></div>
+          <div class="artist-header"><span class="category-badge">Artist Catalogue</span><span class="rating-score">1988–Present</span></div>
+          <h3 class="card-title"><a href="nin.html">Nine Inch Nails</a></h3>
+          <p class="excerpt">Trent Reznor's studio project fusing harsh electronic textures with visceral rock dynamics.</p>
+          <ul class="discography-list">
+            <li><strong>Broken</strong> (1992)</li>
+            <li><strong>Fixed</strong> (1992)</li>
+            <li><strong>The Downward Spiral</strong> (1994)</li>
+            <li><strong>Further Down the Spiral</strong> (1995)</li>
+          </ul>
+          <div class="card-tags"><a class="tag" href="index.html?tag=industrial"><span aria-hidden="true">#</span>industrial<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=rock"><span aria-hidden="true">#</span>rock<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=alternative"><span aria-hidden="true">#</span>alternative<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=electronic"><span aria-hidden="true">#</span>electronic<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="rock,grunge,alternative,hard rock,soundgarden">
+          <div class="card-thumb"><img src="assets/covers/soundgarden%20horz.jpeg" alt="" loading="lazy"></div>
+          <div class="artist-header"><span class="category-badge">Artist Catalogue</span><span class="rating-score">1984–1997, 2010–2017</span></div>
+          <h3 class="card-title"><a href="soundgarden.html">Soundgarden</a></h3>
+          <p class="excerpt">Seattle pioneers blending heavy metal riffs with alternative rock sensibilities.</p>
+          <ul class="discography-list">
+            <li><strong>Badmotorfinger</strong> (1991)</li>
+            <li><strong>Superunknown</strong> (1994)</li>
+            <li><strong>Down on the Upside</strong> (1996)</li>
+            <li><strong>A-Sides</strong> (1997)</li>
+          </ul>
+          <div class="card-tags"><a class="tag" href="index.html?tag=rock"><span aria-hidden="true">#</span>rock<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=alternative"><span aria-hidden="true">#</span>alternative<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=hard%20rock"><span aria-hidden="true">#</span>hard rock<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="rock,grunge,alternative,pearl jam">
+          <div class="card-thumb"><img src="assets/covers/Pearl%20Jam.jpeg" alt="" loading="lazy"></div>
+          <div class="artist-header"><span class="category-badge">Artist Catalogue</span><span class="rating-score">1990–Present</span></div>
+          <h3 class="card-title"><a href="pearl-jam.html">Pearl Jam</a></h3>
+          <p class="excerpt">Seattle's most durable band, from Ten to Dark Matter.</p>
+          <ul class="discography-list">
+            <li><strong>Ten</strong> (1991)</li>
+            <li><strong>Vs.</strong> (1993)</li>
+            <li><strong>Vitalogy</strong> (1994)</li>
+            <li><strong>No Code</strong> (1996)</li>
+          </ul>
+          <div class="card-tags"><a class="tag" href="index.html?tag=rock"><span aria-hidden="true">#</span>rock<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=alternative"><span aria-hidden="true">#</span>alternative<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="alternative,singer-songwriter,piano,fiona apple">
+          <div class="card-thumb"><img src="assets/covers/Fiona%20Apple%202000s.jpeg" alt="" loading="lazy"></div>
+          <div class="artist-header"><span class="category-badge">Artist Catalogue</span><span class="rating-score">1996–Present</span></div>
+          <h3 class="card-title"><a href="fiona-apple.html">Fiona Apple</a></h3>
+          <p class="excerpt">Piano-driven confessionals with jazz, blues and rock edges.</p>
+          <ul class="discography-list">
+            <li><strong>Tidal</strong> (1996)</li>
+            <li><strong>When the Pawn…</strong> (1999)</li>
+            <li><strong>Extraordinary Machine</strong> (2005)</li>
+            <li><strong>The Idler Wheel…</strong> (2012)</li>
+          </ul>
+          <div class="card-tags"><a class="tag" href="index.html?tag=alternative"><span aria-hidden="true">#</span>alternative<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=singer-songwriter"><span aria-hidden="true">#</span>singer-songwriter<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=piano"><span aria-hidden="true">#</span>piano<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="alternative,singer-songwriter,piano,tori amos">
+          <div class="card-thumb card-thumb--album"><img src="assets/albums/Little%20Earthquakes.jpeg" alt="" loading="lazy"></div>
+          <div class="artist-header"><span class="category-badge">Artist Catalogue</span><span class="rating-score">1991–Present</span></div>
+          <h3 class="card-title"><a href="tori-amos.html">Tori Amos</a></h3>
+          <p class="excerpt">Piano-led alt-rock confessionals and art-pop.</p>
+          <ul class="discography-list">
+            <li><strong>Little Earthquakes</strong> (1992)</li>
+            <li><strong>Under the Pink</strong> (1994)</li>
+            <li><strong>Boys for Pele</strong> (1996)</li>
+            <li><strong>From the Choirgirl Hotel</strong> (1998)</li>
+          </ul>
+          <div class="card-tags"><a class="tag" href="index.html?tag=alternative"><span aria-hidden="true">#</span>alternative<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=singer-songwriter"><span aria-hidden="true">#</span>singer-songwriter<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=piano"><span aria-hidden="true">#</span>piano<span class="visually-hidden"> tag</span></a></div>
+        </article>
+        <article class="post-card" data-tags="rock,grunge,blues,mad season">
+          <div class="card-thumb card-thumb--album"><img src="assets/albums/Above.jpg" alt="" loading="lazy"></div>
+          <div class="artist-header"><span class="category-badge">Artist Catalogue</span><span class="rating-score">1994–1999</span></div>
+          <h3 class="card-title"><a href="mad-season.html">Mad Season</a></h3>
+          <p class="excerpt">Seattle supergroup: Alice in Chains, Pearl Jam and Screaming Trees members on one record.</p>
+          <ul class="discography-list">
+            <li><strong>Above</strong> (1995)</li>
+          </ul>
+          <div class="card-tags"><a class="tag" href="index.html?tag=rock"><span aria-hidden="true">#</span>rock<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=grunge"><span aria-hidden="true">#</span>grunge<span class="visually-hidden"> tag</span></a><a class="tag" href="index.html?tag=blues"><span aria-hidden="true">#</span>blues<span class="visually-hidden"> tag</span></a></div>
+        </article>
+      </div>
+      <a class="section-link" href="catalogues.html">All catalogues <span aria-hidden="true">&rarr;</span></a>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>9020s — 90s music &amp; culture.</p>
+      <ul>
+        <li><a href="suggest.html">Suggest a topic</a></li>
+        <li><a href="#main">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>

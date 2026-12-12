@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suggest! — 9020s</title>
+  <meta name="description" content="Request a topic, album review or artist catalogue for 9020s.">
+  <script>document.documentElement.className += ' js';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Antonio:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="9020s home">9020s</a>
+      <button type="button" class="burger" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">&#8801;</button>
+      <nav aria-label="Main">
+        <ul class="nav-list" id="primary-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="retrospect.html">Retrospect</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="catalogues.html">Catalogues</a></li>
+        <li><a href="suggest.html" aria-current="page">Suggest!</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-container">
+    <div class="section-header">
+      <h1>SUGGEST!</h1>
+      <p>Pitch a 90s lore deep-dive, an artist catalogue, or an album for review</p>
+    </div>
+    <form class="suggestion-form" id="suggestForm" action="#" method="post">
+      <label for="reader-name">Your name / handle</label>
+      <input type="text" id="reader-name" name="name" autocomplete="nickname" placeholder="e.g., SubPopFan93" required>
+
+      <label for="suggestion-type">Section</label>
+      <select id="suggestion-type" name="section">
+        <option value="retrospect">Retrospect (lore / history / trivia)</option>
+        <option value="review">Review (album or single)</option>
+        <option value="catalogue">Catalogue (artist discography)</option>
+        <option value="news">News tip</option>
+      </select>
+
+      <label for="subject">Artist / album / topic</label>
+      <input type="text" id="subject" name="subject" placeholder="e.g., Skinny Puppy - Too Dark Park" required>
+
+      <label for="details">Why should we cover this?</label>
+      <textarea id="details" name="details" rows="5" placeholder="Share any background lore, specific tracks, or angles..." required></textarea>
+
+      <label for="tags">Suggested tags (optional)</label>
+      <input type="text" id="tags" name="tags" aria-describedby="tags-hint" placeholder="e.g., industrial, canada">
+      <p class="hint" id="tags-hint">Separate tags with commas. They help us file your topic alongside related articles.</p>
+
+      <button type="submit" class="submit-btn">Send suggestion</button>
+    </form>
+    <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>9020s — 90s music &amp; culture.</p>
+      <ul>
+        <li><a href="suggest.html">Suggest a topic</a></li>
+        <li><a href="#main">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
