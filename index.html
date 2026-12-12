@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>9020s — Home</title>
+</head>
+
+<body>
+  <nav class="navbar" id="mynav">
+    <ul>
+      <li class="active"><a href="index.html">Home</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="retrospect.html">Retrospect</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="catalogues.html">Catalogues</a></li>
+      <li><a href="suggest.html">Suggest!</a></li>
+    </ul>
+  </nav>
+
+  <div class="burger" onclick="myFunction()">
+    <li>≡</li>
+  </div>
+
+  <main class="site-container">
+
+<!-- Keyword Search Bar -->
+<section class="search-filter-bar" aria-label="Search by keyword or tag">
+  <label for="keyword-search" class="filter-label">Search:</label>
+  <input
+    type="search"
+    id="keyword-search"
+    class="search-input"
+    placeholder="Search artists, genres, or keywords (e.g. industrial, nirvana, 1994)..."
+    autocomplete="off"
+  >
+  <button type="button" id="clear-search" class="clear-btn">Clear</button>
+</section>
+<p id="no-results-msg" class="no-results" style="display: none;">No matching articles or artists found.</p>
+
+
+    <section id="retrospect" class="content-section">
+      <div class="section-header">
+        <h1>RETROSPECT</h1>
+        <p>90s lore, underground history, and cultural trivia</p>
+      </div>
+      <div class="card-grid">
+        <article class="post-card" data-tags="industrial,nine inch nails,ministry,skinny puppy,lore">
+          <span class="category-badge">Retrospect</span>
+          <h2><a href="article1.html">How Tape Loops &amp; Rust Defined 90s Industrial</a></h2>
+          <p class="excerpt">Tracing the gritty production techniques from Wax Trax! to Nothing Records.</p>
+          <div class="card-tags">
+            <span class="tag">#industrial</span>
+            <span class="tag">#nine inch nails</span>
+            <span class="tag">#ministry</span>
+            <span class="tag">#skinny puppy</span>
+          </div>
+        </article>
+
+        <article class="post-card" data-tags="industrial,nine inch nails,ministry,skinny puppy,lore">
+          <div>
+            <div class="card-thumb">
+            <img src="images/thumb-industrial.jpg" alt="Analog tape reels and studio gear">
+            </div>
+            <span class="category-badge">Retrospect</span>
+            
+            <h2><a href="article1.html">How Tape Loops &amp; Rust Defined 90s Industrial</a></h2>
+            <p class="excerpt">Tracing the gritty production techniques from Wax Trax! to Nothing Records.</p>
+              <div class="card-tags">
+              <span class="tag">#industrial</span>
+              <span class="tag">#nine inch nails</span>
+              <span class="tag">#ministry</span>
+              <span class="tag">#skinny puppy</span>
+              </div>
+          </div>
+        <a href="article1.html" class="read-btn">Read Article &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="news" class="content-section">
+      <div class="section-header">
+        <h1>NEWS</h1>
+        <p>Reissues, anniversaries, and modern updates from 90s icons</p>
+      </div>
+      <div class="card-grid">
+        <article class="post-card" data-tags="grunge,nirvana,reissue">
+          <span class="category-badge">News</span>
+          <h2><a href="news-soundgarden-final-album.html">Surviving Members of Soundgarden Eye 2027 Release of Final Recordings with Cornell</a></h2>
+          <p class="excerpt">Includes previously unreleased live soundboard recordings from the 1993 tour.</p>
+          <div class="card-tags">
+            <span class="tag">#grunge</span>
+            <span class="tag">#nirvana</span>
+            <span class="tag">#reissue</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="reviews" class="content-section">
+      <div class="section-header">
+        <h1>REVIEWS</h1>
+        <p>Retrospective ratings on essential 90s albums and singles</p>
+      </div>
+      <div class="card-grid">
+        <article class="post-card" data-tags="industrial, nine inch nails, rock">
+          <div class="review-top">
+            <span class="category-badge">Album Review</span>
+            <span class="rating-score">9.2 / 10</span>
+          </div>
+          <h2><a href="review-the-downward-spiral-1994.html">Nine Inch Nails — The Downward Spiral (1994)</a></h2>
+            <div class="album-cover">
+            <img src="/assets/albums/The Downward Spiral.jpg">
+            </div>
+          <p class="excerpt">Claustrophobic sound design and relentless dynamics turn industrial noise into mainstream art.</p>
+          <div class="card-tags">
+            <span class="tag">#industrial</span>
+            <span class="tag">#nine inch nails</span>
+            <span class="tag">#rock</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
