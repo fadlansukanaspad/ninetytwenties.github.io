@@ -37,48 +37,88 @@
     var status = document.getElementById("search-status");
     var cards = document.querySelectorAll("[data-searchable] .post-card");
 
+    // data-tags is the single source of truth for a card's tags
     function cardTags(card) {
-      var attr = (card.getAttribute("data-tags") || "").split(",").map(norm).filter(Boolean);
-      var pills = Array.prototype.map.call(card.querySelectorAll(".tag"), function (el) { return norm(el.textContent); });
-      return Array.from(new Set(attr.concat(pills)));
+      return (card.getAttribute("data-tags") || "").split(",").map(norm).filter(Boolean);
+    }
+    // true if the term matches the start of the tag or of any word inside it ("nine inch" -> "nine inch nails")
+    function wordStarts(tag, term) {
+      var t = " " + tag.replace(/-/g, " "), q = " " + term.replace(/-/g, " ");
+      return t.indexOf(q) !== -1;
     }
 
     if (searchInput && cards.length) {
-      // build <datalist> of real tags
-      var all = new Set();
-      cards.forEach(function (c) { cardTags(c).forEach(function (t) { all.add(t); }); });
-      var dl = document.createElement("datalist");
-      dl.id = "existing-tags-list";
-      Array.from(all).sort().forEach(function (t) {
-        var o = document.createElement("option"); o.value = t; dl.appendChild(o);
-      });
-      document.body.appendChild(dl);
-      searchInput.setAttribute("list", dl.id);
+      // tag frequency, used for the suggestion chips
+      var freq = {};
+      cards.forEach(function (c) { cardTags(c).forEach(function (t) { freq[t] = (freq[t] || 0) + 1; }); });
+      var allTags = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a] || (a < b ? -1 : 1); });
+
+      // suggestion chips (real buttons, replaces the native <datalist> popup)
+      var bar = searchInput.closest(".search-filter-bar");
+      var chips = document.createElement("div");
+      chips.className = "tag-suggestions";
+      chips.setAttribute("role", "group");
+      chips.setAttribute("aria-label", "Suggested tags");
+      if (bar) bar.insertAdjacentElement("afterend", chips);
+
+      var terms = function () {
+        return searchInput.value.split(",").map(norm).filter(Boolean);
+      };
+
+      var renderChips = function () {
+        var raw = searchInput.value;
+        var parts = raw.split(",");
+        var current = norm(parts[parts.length - 1]);
+        var chosen = terms();
+        var list = allTags.filter(function (t) {
+          return chosen.indexOf(t) === -1 && (current === "" || wordStarts(t, current));
+        }).slice(0, current === "" ? 10 : 8);
+        chips.textContent = "";
+        chips.hidden = list.length === 0;
+        if (!list.length) return;
+        var lead = document.createElement("span");
+        lead.className = "filter-label";
+        lead.textContent = current === "" ? "Popular tags:" : "Matching tags:";
+        chips.appendChild(lead);
+        list.forEach(function (t) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "suggest-chip"; b.textContent = t;
+          b.addEventListener("click", function () {
+            parts[parts.length - 1] = t;
+            var chosenTerms = parts.map(norm).filter(Boolean);
+            searchInput.value = chosenTerms.join(", ");
+            filterByTags(searchInput.value);
+            searchInput.focus();
+          });
+          chips.appendChild(b);
+        });
+      };
 
       var filterByTags = function (raw) {
-        var terms = raw.split(",").map(norm).filter(Boolean);
+        var ts = raw.split(",").map(norm).filter(Boolean);
         var visible = 0;
         cards.forEach(function (card) {
           var tags = cardTags(card);
-          var title = (card.querySelector("h3") || {}).textContent || "";
-          var match = terms.every(function (term) {
-            return tags.some(function (t) { return t === term || (term.length >= 3 && t.indexOf(term) === 0); }) ||
-                   (term.length >= 3 && title.toLowerCase().indexOf(term) !== -1);
+          var title = ((card.querySelector(".card-title") || {}).textContent || "").toLowerCase();
+          var match = ts.every(function (term) {
+            return tags.some(function (t) { return wordStarts(t, term); }) ||
+                   (term.length >= 2 && title.indexOf(term) !== -1);
           });
           card.hidden = !match;
           if (match) visible++;
         });
         document.querySelectorAll("[data-searchable]").forEach(function (sec) {
           var inSec = sec.querySelectorAll(".post-card");
-          if (inSec.length) {
+          if (inSec.length && sec.tagName === "SECTION") {
             sec.hidden = !Array.prototype.some.call(inSec, function (c) { return !c.hidden; });
           }
         });
         if (status) {
-          status.textContent = terms.length === 0 ? "" :
+          status.textContent = ts.length === 0 ? "" :
             visible === 0 ? "No matching articles or artists found." :
             "Showing " + visible + " matching " + (visible === 1 ? "result" : "results") + ".";
         }
+        renderChips();
       };
 
       searchInput.addEventListener("input", function (e) { filterByTags(e.target.value); });
@@ -91,7 +131,8 @@
       document.querySelectorAll("a.tag").forEach(function (a) {
         a.addEventListener("click", function (e) {
           e.preventDefault();
-          var t = a.textContent.replace(/^#/, "").trim();
+          var q = new URLSearchParams((a.getAttribute("href") || "").split("?")[1] || "");
+          var t = (q.get("tag") || a.textContent).trim();
           searchInput.value = t; filterByTags(t);
           searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
           searchInput.focus({ preventScroll: true });
@@ -99,7 +140,7 @@
       });
       var params = new URLSearchParams(window.location.search);
       var initial = params.get("tag") || params.get("q");
-      if (initial) { searchInput.value = initial; filterByTags(initial); }
+      if (initial) { searchInput.value = initial; filterByTags(initial); } else { renderChips(); }
     }
     // pages without a search bar: tag links already point at index.html?tag=…
 
